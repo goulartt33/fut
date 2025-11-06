@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Prognósticos Esportivos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>⚽ Sistema de Prognósticos</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home" class="nav-link active">Início</a></li>
+                        <li><a href="#matches" class="nav-link">Jogos</a></li>
+                        <li><a href="#bets" class="nav-link">Bilhetes</a></li>
+                        <li><a href="#stats" class="nav-link">Estatísticas</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <div class="filters">
+                    <h3>🔍 Filtros</h3>
+                    <div class="filter-group">
+                        <label for="league">Liga/Campeonato</label>
+                        <select id="league">
+                            <option value="all">Todas as Ligas</option>
+                            <option value="premier">Premier League</option>
+                            <option value="la-liga">La Liga</option>
+                            <option value="serie-a">Serie A</option>
+                            <option value="bundesliga">Bundesliga</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="date">Data</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="filter-group">
+                        <label for="confidence">Confiança Mínima</label>
+                        <select id="confidence">
+                            <option value="all">Todas</option>
+                            <option value="high">Alta (80%+)</option>
+                            <option value="medium">Média (60-79%)</option>
+                            <option value="low">Baixa (40-59%)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-block" id="apply-filters">Aplicar Filtros</button>
+                </div>
+                
+                <div class="stats-card">
+                    <h3>📊 Estatísticas</h3>
+                    <div class="stat-item">
+                        <p>Jogos Analisados: <strong id="stats-matches">24</strong></p>
+                    </div>
+                    <div class="stat-item">
+                        <p>Taxa de Acerto: <strong id="stats-accuracy">72%</strong></p>
+                    </div>
+                    <div class="stat-item">
+                        <p>Bilhetes Gerados: <strong id="stats-bets-generated">8</strong></p>
+                    </div>
+                    <div class="stat-item">
+                        <p>Bilhetes Enviados: <strong id="stats-bets-sent">5</strong></p>
+                    </div>
+                </div>
+
+                <div class="telegram-config">
+                    <h3>📱 Configuração Telegram</h3>
+                    <div class="config-group">
+                        <label for="telegram-token">Token do Bot</label>
+                        <input type="password" id="telegram-token" placeholder="Insira o token do bot">
+                    </div>
+                    <div class="config-group">
+                        <label for="telegram-chat">Chat ID</label>
+                        <input type="text" id="telegram-chat" placeholder="Insira o Chat ID">
+                    </div>
+                    <button class="btn btn-block" id="save-config">Salvar Configuração</button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">🎯 Jogos do Dia</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary" id="refresh-data">
+                                🔄 Atualizar Dados
+                            </button>
+                            <button class="btn" id="analyze-matches">
+                                📈 Analisar Jogos
+                            </button>
+                        </div>
+                    </div>
+                    <div class="loading" id="matches-loading" style="display: none;">
+                        Carregando dados da API...
+                    </div>
+                    <div class="matches" id="matches-container">
+                        <!-- Os jogos serão carregados aqui via JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">💰 Bilhetes Recomendados</h2>
+                        <div class="card-actions">
+                            <button class="btn" id="generate-bets">
+                                🎲 Gerar Bilhetes
+                            </button>
+                            <button class="btn btn-success" id="send-all-bets">
+                                📤 Enviar Todos
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bets" id="bets-container">
+                        <!-- Os bilhetes serão carregados aqui via JavaScript -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📋 Log de Atividades</h2>
+                    </div>
+                    <div class="log-container" id="activity-log">
+                        <div class="log-entry success">
+                            <span class="log-time">10:30:25</span>
+                            Sistema inicializado com sucesso
+                        </div>
+                        <div class="log-entry info">
+                            <span class="log-time">10:31:10</span>
+                            Dados carregados da API Sportmonks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="copyright">
+                    &copy; 2023 Sistema de Prognósticos Esportivos
+                </div>
+                <div class="api-status">
+                    <div class="status-indicator" id="api-status"></div>
+                    <span id="api-status-text">API Sportmonks: Conectada</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/telegram.js"></script>
+    <script src="js/bets.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
