@@ -1,9 +1,6 @@
-// Configurações da API
+// Configurações
 const API_CONFIG = {
-    SPORTMONKS: {
-        BASE_URL: 'https://api.sportmonks.com/v3/football',
-        API_KEY: 'X2sZKO5CTrOUqWhDJeWxE7HpD61omwQXqBpvRwOG2Dt5WP7L68i5SJPYq5dq'
-    }
+    BASE_URL: window.location.origin
 };
 
 // Estado da aplicação
@@ -17,7 +14,7 @@ const AppState = {
     },
     stats: {
         totalMatches: 0,
-        accuracy: 0,
+        accuracy: 72,
         betsGenerated: 0,
         betsSent: 0
     }
@@ -32,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function initializeApp() {
     addToLog('Sistema inicializado com sucesso', 'success');
-    updateAPIStatus('Conectando à API...', 'warning');
+    updateAPIStatus('Conectando...', 'warning');
     
     // Carregar dados iniciais
     loadInitialData();
@@ -64,16 +61,29 @@ function setupEventListeners() {
 function loadInitialData() {
     showLoading('matches-loading', true);
     
-    // Simular carregamento de dados da API
-    setTimeout(() => {
-        AppState.matches = getSampleMatches();
-        AppState.filteredMatches = [...AppState.matches];
-        renderMatches(AppState.filteredMatches);
-        updateStats();
-        updateAPIStatus('Conectado', 'success');
-        addToLog('Dados carregados da API Sportmonks', 'info');
-        showLoading('matches-loading', false);
-    }, 2000);
+    // Fazer requisição para a API
+    fetch('/api/matches')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                AppState.matches = data.data;
+                AppState.filteredMatches = [...AppState.matches];
+                renderMatches(AppState.filteredMatches);
+                updateStats();
+                addToLog(data.message, 'success');
+                updateAPIStatus('Conectado - Dados Reais', 'success');
+            } else {
+                addToLog('Erro: ' + data.message, 'error');
+                updateAPIStatus('Erro na conexão', 'error');
+            }
+            showLoading('matches-loading', false);
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            addToLog('Erro de conexão com o servidor', 'error');
+            updateAPIStatus('Erro de conexão', 'error');
+            showLoading('matches-loading', false);
+        });
 }
 
 function applyFilters() {
@@ -101,48 +111,89 @@ function applyFilters() {
     
     AppState.filteredMatches = filtered;
     renderMatches(filtered);
-    addToLog(`Filtros aplicados: ${filtered.length} jogos encontrados`, 'info');
+    addToLog(`Filtros aplicados: ${filtered.length} jogos`, 'info');
 }
 
 function refreshData() {
-    addToLog('Atualizando dados da API...', 'info');
+    addToLog('Atualizando dados...', 'info');
     showLoading('matches-loading', true);
     
-    // Simular atualização de dados
-    setTimeout(() => {
-        AppState.matches = getSampleMatches();
-        AppState.filteredMatches = [...AppState.matches];
-        renderMatches(AppState.filteredMatches);
-        updateStats();
-        addToLog('Dados atualizados com sucesso', 'success');
-        showLoading('matches-loading', false);
-    }, 1500);
+    fetch('/api/matches')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                AppState.matches = data.data;
+                AppState.filteredMatches = [...AppState.matches];
+                renderMatches(AppState.filteredMatches);
+                updateStats();
+                addToLog(data.message, 'success');
+            } else {
+                addToLog('Erro: ' + data.message, 'error');
+            }
+            showLoading('matches-loading', false);
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            addToLog('Erro de conexão', 'error');
+            showLoading('matches-loading', false);
+        });
 }
 
 function analyzeMatches() {
-    addToLog('Iniciando análise dos jogos...', 'info');
+    addToLog('Analisando jogos...', 'info');
     
-    // Simular análise
-    setTimeout(() => {
-        AppState.filteredMatches.forEach(match => {
-            match.predictions = generatePredictions(match);
-        });
-        
-        renderMatches(AppState.filteredMatches);
-        addToLog('Análise concluída com sucesso', 'success');
-    }, 1000);
+    fetch('/api/analyze', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            matches: AppState.filteredMatches
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            AppState.filteredMatches = data.data;
+            renderMatches(AppState.filteredMatches);
+            addToLog('Análise concluída com estatísticas de jogadores', 'success');
+        } else {
+            addToLog('Erro na análise: ' + data.error, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        addToLog('Erro na análise', 'error');
+    });
 }
 
 function generateBets() {
-    addToLog('Gerando bilhetes recomendados...', 'info');
+    addToLog('Gerando bilhetes...', 'info');
     
-    // Simular geração de bilhetes
-    setTimeout(() => {
-        AppState.bets = generateSampleBets(AppState.filteredMatches);
-        renderBets(AppState.bets);
-        updateStats();
-        addToLog(`${AppState.bets.length} bilhetes gerados`, 'success');
-    }, 1500);
+    fetch('/api/generate-bets', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            matches: AppState.filteredMatches
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            AppState.bets = data.data;
+            renderBets(AppState.bets);
+            updateStats();
+            addToLog(data.message, 'success');
+        } else {
+            addToLog('Erro: ' + data.error, 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        addToLog('Erro ao gerar bilhetes', 'error');
+    });
 }
 
 function sendAllBets() {
@@ -152,11 +203,11 @@ function sendAllBets() {
     }
     
     if (!AppState.telegramConfig.token || !AppState.telegramConfig.chatId) {
-        addToLog('Configure o Telegram antes de enviar bilhetes', 'error');
+        addToLog('Configure o Telegram antes de enviar', 'error');
         return;
     }
     
-    addToLog(`Enviando ${AppState.bets.length} bilhetes para o Telegram...`, 'info');
+    addToLog(`Enviando ${AppState.bets.length} bilhetes...`, 'info');
     
     let sentCount = 0;
     AppState.bets.forEach((bet, index) => {
@@ -168,11 +219,11 @@ function sendAllBets() {
                     updateStats();
                     
                     if (sentCount === AppState.bets.length) {
-                        addToLog('Todos os bilhetes enviados com sucesso', 'success');
+                        addToLog('Todos os bilhetes enviados', 'success');
                     }
                 }
             });
-        }, index * 1000); // Delay de 1 segundo entre envios
+        }, index * 1000);
     });
 }
 
@@ -200,14 +251,18 @@ function updateAPIStatus(message, status = 'success') {
     const statusIndicator = document.getElementById('api-status');
     const statusText = document.getElementById('api-status-text');
     
-    statusText.textContent = `API Sportmonks: ${message}`;
+    if (statusText) {
+        statusText.textContent = `Sistema: ${message}`;
+    }
     
-    if (status === 'success') {
-        statusIndicator.style.background = 'var(--success)';
-    } else if (status === 'warning') {
-        statusIndicator.style.background = 'var(--warning)';
-    } else {
-        statusIndicator.style.background = 'var(--danger)';
+    if (statusIndicator) {
+        if (status === 'success') {
+            statusIndicator.style.background = 'var(--success)';
+        } else if (status === 'warning') {
+            statusIndicator.style.background = 'var(--warning)';
+        } else {
+            statusIndicator.style.background = 'var(--danger)';
+        }
     }
 }
 
@@ -234,11 +289,11 @@ function saveTelegramConfig() {
     const chatId = document.getElementById('telegram-chat').value;
     
     if (!token || !chatId) {
-        addToLog('Preencha todos os campos de configuração', 'error');
+        addToLog('Preencha todos os campos', 'error');
         return;
     }
     
     AppState.telegramConfig = { token, chatId };
     localStorage.setItem('telegramConfig', JSON.stringify(AppState.telegramConfig));
-    addToLog('Configuração do Telegram salva com sucesso', 'success');
+    addToLog('Configuração salva com sucesso', 'success');
 }

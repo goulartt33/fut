@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Prognósticos Esportivos</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header>
@@ -59,16 +59,16 @@
                 <div class="stats-card">
                     <h3>📊 Estatísticas</h3>
                     <div class="stat-item">
-                        <p>Jogos Analisados: <strong id="stats-matches">24</strong></p>
+                        <p>Jogos Analisados: <strong id="stats-matches">0</strong></p>
                     </div>
                     <div class="stat-item">
-                        <p>Taxa de Acerto: <strong id="stats-accuracy">72%</strong></p>
+                        <p>Taxa de Acerto: <strong id="stats-accuracy">0%</strong></p>
                     </div>
                     <div class="stat-item">
-                        <p>Bilhetes Gerados: <strong id="stats-bets-generated">8</strong></p>
+                        <p>Bilhetes Gerados: <strong id="stats-bets-generated">0</strong></p>
                     </div>
                     <div class="stat-item">
-                        <p>Bilhetes Enviados: <strong id="stats-bets-sent">5</strong></p>
+                        <p>Bilhetes Enviados: <strong id="stats-bets-sent">0</strong></p>
                     </div>
                 </div>
 
@@ -104,6 +104,7 @@
                     </div>
                     <div class="matches" id="matches-container">
                         <!-- Os jogos serão carregados aqui via JavaScript -->
+                        <div class="loading-text">Clique em "Atualizar Dados" para carregar os jogos</div>
                     </div>
                 </div>
                 
@@ -121,6 +122,7 @@
                     </div>
                     <div class="bets" id="bets-container">
                         <!-- Os bilhetes serão carregados aqui via JavaScript -->
+                        <div class="loading-text">Clique em "Gerar Bilhetes" para criar recomendações</div>
                     </div>
                 </div>
 
@@ -130,12 +132,12 @@
                     </div>
                     <div class="log-container" id="activity-log">
                         <div class="log-entry success">
-                            <span class="log-time">10:30:25</span>
+                            <span class="log-time">01:38:03</span>
                             Sistema inicializado com sucesso
                         </div>
                         <div class="log-entry info">
-                            <span class="log-time">10:31:10</span>
-                            Dados carregados da API Sportmonks
+                            <span class="log-time">01:38:03</span>
+                            Servidor Flask rodando na porta 5001
                         </div>
                     </div>
                 </div>
@@ -157,9 +159,9 @@
         </div>
     </footer>
 
-    <script src="js/api.js"></script>
-    <script src="js/telegram.js"></script>
-    <script src="js/bets.js"></script>
-    <script src="js/app.js"></script>
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/telegram.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/bets.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

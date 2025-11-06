@@ -163,6 +163,11 @@ nav ul li a:hover, nav ul li a.active {
     background: #475569;
 }
 
+.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+}
+
 .main-content {
     display: flex;
     flex-direction: column;
@@ -198,7 +203,7 @@ nav ul li a:hover, nav ul li a.active {
 
 .matches {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
     gap: 20px;
 }
 
@@ -248,6 +253,23 @@ nav ul li a:hover, nav ul li a.active {
     font-weight: bold;
     color: var(--dark);
     font-size: 1.1rem;
+    text-align: center;
+}
+
+.score {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.live-badge {
+    background: var(--danger);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
 }
 
 .match-info {
@@ -261,6 +283,87 @@ nav ul li a:hover, nav ul li a.active {
     border-radius: 5px;
 }
 
+.status {
+    font-weight: 500;
+}
+
+.status.live {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+/* Estatísticas de Jogadores - Layout Compacto */
+.player-stats-section {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+}
+
+.section-title {
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+.player-card {
+    background: white;
+    padding: 0.6rem;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.75rem;
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.player-name {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.7rem;
+}
+
+.player-position {
+    background: #3b82f6;
+    color: white;
+    padding: 0.15rem 0.4rem;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    font-weight: 500;
+}
+
+.player-stats {
+    display: grid;
+    gap: 0.2rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+}
+
+.stat-item span {
+    color: #64748b;
+}
+
+.stat-item strong {
+    color: #1e293b;
+}
+
+/* Previsões */
 .predictions {
     margin-top: 1rem;
 }
@@ -301,6 +404,94 @@ nav ul li a:hover, nav ul li a.active {
     border-left: 4px solid var(--danger);
 }
 
+/* Análise do Jogo */
+.match-analysis {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    border-left: 4px solid #0ea5e9;
+}
+
+.analysis-header {
+    font-weight: 600;
+    color: #0369a1;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.analysis-content {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.analysis-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+}
+
+.analysis-item span {
+    color: #475569;
+    font-weight: 500;
+}
+
+.analysis-item strong {
+    color: #1e293b;
+}
+
+.confidence-high {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.confidence-medium {
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.confidence-low {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.key-factors {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #cbd5e1;
+}
+
+.factors-title {
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.key-factors ul {
+    margin: 0;
+    padding-left: 1rem;
+}
+
+.key-factors li {
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Ações do Jogo */
+.match-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Bilhetes */
 .bets {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -333,6 +524,12 @@ nav ul li a:hover, nav ul li a.active {
     font-size: 1.1rem;
 }
 
+.bet-info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
 .bet-odds {
     background: var(--success);
     color: white;
@@ -340,6 +537,28 @@ nav ul li a:hover, nav ul li a.active {
     border-radius: 20px;
     font-weight: bold;
     font-size: 0.9rem;
+}
+
+.bet-confidence {
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.bet-confidence.high {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.bet-confidence.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.bet-confidence.low {
+    background: #fee2e2;
+    color: #991b1b;
 }
 
 .bet-matches {
@@ -362,11 +581,25 @@ nav ul li a:hover, nav ul li a.active {
     gap: 10px;
 }
 
-.btn-small {
-    padding: 0.5rem 1rem;
+/* Análise de Jogadores no Bilhete */
+.player-analysis-brief {
+    background: #f0fdf4;
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin: 0.5rem 0;
+    border-left: 3px solid #10b981;
     font-size: 0.8rem;
 }
 
+.player-analysis-brief strong {
+    color: #065f46;
+}
+
+.player-analysis-brief span {
+    color: #047857;
+}
+
+/* Loading e Estados Vazios */
 .loading {
     text-align: center;
     padding: 2rem;
@@ -374,6 +607,25 @@ nav ul li a:hover, nav ul li a.active {
     font-style: italic;
 }
 
+.no-matches, .no-bets {
+    text-align: center;
+    padding: 3rem;
+    color: var(--gray);
+}
+
+.no-matches h3, .no-bets h3 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.no-stats {
+    text-align: center;
+    color: var(--gray);
+    font-style: italic;
+    padding: 1rem;
+}
+
+/* Log de Atividades */
 .log-container {
     max-height: 200px;
     overflow-y: auto;
@@ -419,6 +671,7 @@ nav ul li a:hover, nav ul li a.active {
     border-left: 3px solid var(--danger);
 }
 
+/* Footer */
 footer {
     background: var(--dark);
     color: white;
@@ -452,6 +705,7 @@ footer {
     100% { opacity: 1; }
 }
 
+/* Estatísticas */
 .stat-item {
     margin-bottom: 0.75rem;
     padding: 0.5rem;
@@ -463,6 +717,129 @@ footer {
     color: var(--primary);
 }
 
+/* Modal de Estatísticas */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    max-width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    width: 800px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-header h3 {
+    color: #1e3a8a;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #64748b;
+}
+
+.close-btn:hover {
+    color: #ef4444;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.teams-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.team-stats h4 {
+    color: #1e3a8a;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.player-detailed-card {
+    background: #f8fafc;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid #e2e8f0;
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.player-info strong {
+    color: #1e293b;
+    font-size: 0.9rem;
+}
+
+.player-info span {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.rating {
+    background: #f59e0b;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.detailed-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    padding: 0.2rem 0;
+}
+
+.stat-row span {
+    color: #64748b;
+}
+
+.stat-row strong {
+    color: #1e293b;
+}
+
+/* Responsividade */
 @media (max-width: 768px) {
     .dashboard {
         grid-template-columns: 1fr;
@@ -506,5 +883,21 @@ footer {
         flex-direction: column;
         gap: 1rem;
         text-align: center;
+    }
+    
+    .players-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .teams-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .detailed-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        max-width: 95%;
     }
 }
